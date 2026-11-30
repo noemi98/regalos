@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS regalos (
     reservado TINYINT(1) NOT NULL DEFAULT 0,
     habilitado TINYINT(1) NOT NULL DEFAULT 1,
     favorito TINYINT(1) NOT NULL DEFAULT 0,
+    tematica VARCHAR(20) NOT NULL DEFAULT 'cumpleanos' COMMENT 'cumpleanos | navidad',
     reservado_por VARCHAR(255) NULL,
     creado_por INT UNSIGNED NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -42,6 +43,12 @@ INSERT INTO configuracion (clave, valor)
 SELECT 'mostrar_imagenes_invitados', '1'
 WHERE NOT EXISTS (
     SELECT 1 FROM configuracion WHERE clave = 'mostrar_imagenes_invitados'
+);
+
+INSERT INTO configuracion (clave, valor)
+SELECT 'tematica_activa', 'cumpleanos'
+WHERE NOT EXISTS (
+    SELECT 1 FROM configuracion WHERE clave = 'tematica_activa'
 );
 
 -- Usuario de ejemplo (password: admin123)

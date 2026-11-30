@@ -9,20 +9,24 @@ if ($method === 'GET') {
     startSession();
     $pdo = getDb();
     $onlyEnabled = empty($_SESSION['user']);
+    $theme = getActiveTheme($pdo);
     $sql = 'SELECT r.*, u.nombre AS creador_nombre
             FROM regalos r
-            LEFT JOIN usuarios u ON r.creado_por = u.id';
+            LEFT JOIN usuarios u ON r.creado_por = u.id
+            WHERE r.tematica = :tematica';
     if ($onlyEnabled) {
-        $sql .= ' WHERE r.habilitado = 1';
+        $sql .= ' AND r.habilitado = 1';
     }
     $sql .= ' ORDER BY r.id ASC';
-    $stmt = $pdo->query($sql);
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['tematica' => $theme]);
     $rows = $stmt->fetchAll();
 
     jsonResponse([
         'ok' => true,
         'gifts' => array_map('mapGiftRow', $rows),
         'showImagesForGuests' => getShowImagesForGuests($pdo),
+        'activeTheme' => $theme,
     ]);
 }
 
@@ -98,9 +102,11 @@ if ($method === 'POST') {
             $imagenUrl = saveUploadedImage($_FILES['image']);
         }
 
+        $tematica = getActiveTheme($pdo);
+
         $stmt = $pdo->prepare(
-            'INSERT INTO regalos (nombre, precio, imagen_url, url_compra, reservado, reservado_por, creado_por, habilitado)
-             VALUES (:nombre, :precio, :imagen_url, :url_compra, :reservado, :reservado_por, :creado_por, :habilitado)'
+            'INSERT INTO regalos (nombre, precio, imagen_url, url_compra, reservado, reservado_por, creado_por, habilitado, tematica)
+             VALUES (:nombre, :precio, :imagen_url, :url_compra, :reservado, :reservado_por, :creado_por, :habilitado, :tematica)'
         );
 
         $stmt->execute([
@@ -112,6 +118,7 @@ if ($method === 'POST') {
             'reservado_por' => $reservadoPor !== '' ? $reservadoPor : null,
             'creado_por' => $user['id'],
             'habilitado' => 1,
+            'tematica' => $tematica,
         ]);
 
         $id = (int) $pdo->lastInsertId();

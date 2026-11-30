@@ -10,6 +10,26 @@ let sortOrder = 'default';
 let currentFilter = 'all';
 let searchQuery = '';
 let showImagesForGuests = true;
+let activeTheme = 'cumpleanos';
+
+const THEME_UI = {
+  cumpleanos: {
+    headerIcon: '🎁',
+    headerTitle: 'Lista de regalos',
+    tagline: 'FELIZ CUMPLEAÑOS PARA MI .... 😇',
+    toolbarTitle: '🎁 Regalos',
+    favoritesSubtitle: 'Lo que más me encantaría recibir',
+    toggleBtn: '🎄 Activar Navidad',
+  },
+  navidad: {
+    headerIcon: '🎄',
+    headerTitle: 'Lista de regalos navideños',
+    tagline: '¡FELICES FIESTAS! Opciones para esta Navidad 🎅',
+    toolbarTitle: '🎄 Regalos Navidad',
+    favoritesSubtitle: 'Mis deseos navideños',
+    toggleBtn: '🎂 Volver a cumpleaños',
+  },
+};
 
 const grid = document.getElementById('giftsGrid');
 const favoritesSection = document.getElementById('favoritesSection');
@@ -29,6 +49,12 @@ const userInfo = document.getElementById('userInfo');
 const userName = document.getElementById('userName');
 const addGiftBtn = document.getElementById('addGiftBtn');
 const toggleImagesBtn = document.getElementById('toggleImagesBtn');
+const toggleThemeBtn = document.getElementById('toggleThemeBtn');
+const pageHeaderIcon = document.getElementById('pageHeaderIcon');
+const pageHeaderTitle = document.getElementById('pageHeaderTitle');
+const pageHeaderTagline = document.getElementById('pageHeaderTagline');
+const giftsToolbarTitle = document.getElementById('giftsToolbarTitle');
+const favoritesSubtitle = document.querySelector('.favorites-section__subtitle');
 
 const loginModal = document.getElementById('loginModal');
 const loginForm = document.getElementById('loginForm');
@@ -95,6 +121,24 @@ function updateToggleImagesBtn() {
     : 'Mostrar imágenes a invitados';
 }
 
+function applyTheme(theme) {
+  activeTheme = theme === 'navidad' ? 'navidad' : 'cumpleanos';
+  const ui = THEME_UI[activeTheme];
+
+  document.body.classList.toggle('theme-navidad', activeTheme === 'navidad');
+  document.body.classList.toggle('theme-cumpleanos', activeTheme === 'cumpleanos');
+
+  if (pageHeaderIcon) pageHeaderIcon.textContent = ui.headerIcon;
+  if (pageHeaderTitle) pageHeaderTitle.textContent = ui.headerTitle;
+  if (pageHeaderTagline) pageHeaderTagline.textContent = ui.tagline;
+  if (giftsToolbarTitle) giftsToolbarTitle.textContent = ui.toolbarTitle;
+  if (favoritesSubtitle) favoritesSubtitle.textContent = ui.favoritesSubtitle;
+
+  if (currentUser && toggleThemeBtn) {
+    toggleThemeBtn.textContent = ui.toggleBtn;
+  }
+}
+
 function updateAuthUI() {
   const isLoggedIn = Boolean(currentUser);
 
@@ -102,10 +146,12 @@ function updateAuthUI() {
   userInfo.classList.toggle('hidden', !isLoggedIn);
   addGiftBtn.classList.toggle('hidden', !isLoggedIn);
   toggleImagesBtn.classList.toggle('hidden', !isLoggedIn);
+  toggleThemeBtn.classList.toggle('hidden', !isLoggedIn);
 
   if (isLoggedIn) {
     userName.textContent = currentUser.nombre;
     updateToggleImagesBtn();
+    applyTheme(activeTheme);
   }
 
   render();
@@ -278,6 +324,9 @@ async function loadGifts() {
     if ('showImagesForGuests' in data) {
       showImagesForGuests = Boolean(Number(data.showImagesForGuests));
       updateToggleImagesBtn();
+    }
+    if (data.activeTheme) {
+      applyTheme(data.activeTheme);
     }
     shuffledOrder = shuffleArray(gifts.map((g) => g.id));
     render();
@@ -501,6 +550,25 @@ toggleImagesBtn.addEventListener('click', async () => {
   }
 });
 
+toggleThemeBtn.addEventListener('click', async () => {
+  const nextTheme = activeTheme === 'navidad' ? 'cumpleanos' : 'navidad';
+  const label = nextTheme === 'navidad' ? 'Navidad' : 'cumpleaños';
+  if (!window.confirm(`¿Cambiar la temática a ${label}? Se mostrarán solo los regalos de esa temática.`)) {
+    return;
+  }
+
+  try {
+    const data = await apiRequest('settings.php', {
+      method: 'POST',
+      body: JSON.stringify({ activeTheme: nextTheme }),
+    });
+    applyTheme(data.activeTheme);
+    await loadGifts();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
 selectImageBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   imageFile.click();
@@ -663,8 +731,25 @@ favoritesGrid.addEventListener('click', (e) => {
   if (gift) openEditGiftModal(gift);
 });
 
+async function loadSettings() {
+  try {
+    const data = await apiRequest('settings.php');
+    if ('showImagesForGuests' in data) {
+      showImagesForGuests = Boolean(Number(data.showImagesForGuests));
+      updateToggleImagesBtn();
+    }
+    if (data.activeTheme) {
+      applyTheme(data.activeTheme);
+    }
+  } catch {
+    applyTheme('cumpleanos');
+  }
+}
+
 async function init() {
+  applyTheme('cumpleanos');
   await checkSession();
+  await loadSettings();
   await loadGifts();
 }
 

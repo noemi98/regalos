@@ -972,3 +972,70 @@ body {
     font-size: 0.95rem;
   }
 }
+
+/* Temática Navidad */
+body.theme-navidad {
+  --accent: #1a7f4b;
+  --accent-hover: #156b3f;
+  --reserved-bg: #fff5f0;
+  --reserved-text: #b91c1c;
+}
+
+body.theme-navidad .page-bg__gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(200, 30, 40, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(26, 127, 75, 0.14) 0%, transparent 50%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(180, 20, 30, 0.08) 0%, transparent 60%),
+    linear-gradient(165deg, #f8faf8 0%, #f2f7f4 40%, #faf6f6 70%, #f6f8f6 100%);
+}
+
+body.theme-navidad .page-bg__stars-svg .star-shape,
+body.theme-navidad .float-star {
+  color: #c41e3a;
+  fill: #c41e3a;
+  opacity: 0.4;
+}
+
+body.theme-navidad .page-bg__stars-svg .star-dot {
+  fill: #1a7f4b;
+}
+
+body.theme-navidad .favorites-section__accent {
+  background: linear-gradient(90deg, #1a7f4b 0%, #c41e3a 50%, #1a7f4b 100%);
+}
+
+body.theme-navidad .favorites-section__heart,
+body.theme-navidad .favorites-section__float-heart {
+  color: #c41e3a;
+}
+
+body.theme-navidad .gift-card--favorite {
+  border-color: #b8dcc8;
+  box-shadow: 0 2px 14px rgba(26, 127, 75, 0.12);
+}
+
+body.theme-navidad .gift-card--favorite::before {
+  background: linear-gradient(180deg, #1a7f4b, #c41e3a);
+}
+
+body.theme-navidad .gift-card__heart {
+  background: #c41e3a;
+  box-shadow: 0 2px 8px rgba(196, 30, 58, 0.35);
+}
+
+body.theme-navidad .gift-card__favorite-tag {
+  color: #1a7f4b;
+  background: #eef8f2;
+  border-color: #b8dcc8;
+}
+
+body.theme-navidad .btn--accent {
+  background: #eef8f2;
+  color: #1a7f4b;
+}
+
+body.theme-navidad .filter-option:has(input:checked) {
+  border-color: #1a7f4b;
+  background: #eef8f2;
+  color: #1a7f4b;
+}

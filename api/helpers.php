@@ -71,6 +71,39 @@ function setShowImagesForGuests(PDO $pdo, bool $value): void
     $stmt->execute(['valor' => $value ? '1' : '0']);
 }
 
+function isValidTheme(string $theme): bool
+{
+    return $theme === 'cumpleanos' || $theme === 'navidad';
+}
+
+function getActiveTheme(PDO $pdo): string
+{
+    try {
+        $stmt = $pdo->query(
+            "SELECT valor FROM configuracion WHERE clave = 'tematica_activa' LIMIT 1"
+        );
+        $row = $stmt->fetch();
+        $theme = $row ? (string) $row['valor'] : 'cumpleanos';
+        return isValidTheme($theme) ? $theme : 'cumpleanos';
+    } catch (Throwable) {
+        return 'cumpleanos';
+    }
+}
+
+function setActiveTheme(PDO $pdo, string $theme): void
+{
+    if (!isValidTheme($theme)) {
+        return;
+    }
+
+    $stmt = $pdo->prepare(
+        "INSERT INTO configuracion (clave, valor)
+         VALUES ('tematica_activa', :valor)
+         ON DUPLICATE KEY UPDATE valor = VALUES(valor)"
+    );
+    $stmt->execute(['valor' => $theme]);
+}
+
 function mapGiftRow(array $row): array
 {
     $images = [];

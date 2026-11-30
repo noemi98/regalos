@@ -49,11 +49,11 @@
 
   <div class="app">
     <header class="page-header">
-      <div class="page-header__icon" aria-hidden="true">🎁</div>
-      <h1 class="page-header__title">Lista de regalos</h1>
-      <p class="page-header__subtitle">
+      <div class="page-header__icon" id="pageHeaderIcon" aria-hidden="true">🎁</div>
+      <h1 class="page-header__title" id="pageHeaderTitle">Lista de regalos</h1>
+      <p class="page-header__subtitle" id="pageHeaderSubtitle">
         Opciones de regalos para que el equipo elija.<br>
-        <strong>FELIZ CUMPLEAÑOS PARA MI .... 😇</strong>
+        <strong id="pageHeaderTagline">FELIZ CUMPLEAÑOS PARA MI .... 😇</strong>
       </p>
     </header>
 
@@ -61,9 +61,10 @@
       <section class="gifts-section">
         <div class="gifts-toolbar">
           <div class="gifts-toolbar__left">
-            <h2 class="gifts-toolbar__title">🎁 Regalos</h2>
+            <h2 class="gifts-toolbar__title" id="giftsToolbarTitle">🎁 Regalos</h2>
             <button class="btn btn--accent hidden" id="addGiftBtn" type="button">+ Registrar regalo</button>
             <button class="btn btn--ghost hidden" id="toggleImagesBtn" type="button">Ocultar imágenes a invitados</button>
+            <button class="btn btn--ghost hidden" id="toggleThemeBtn" type="button" title="Cambiar temática del sitio">🎂 Modo cumpleaños</button>
           </div>
           <div class="gifts-toolbar__actions">
             <button class="toolbar-btn" id="filterBtn" type="button" aria-label="Filtrar regalos" title="Filtrar">
