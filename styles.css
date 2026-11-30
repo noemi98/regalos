@@ -116,6 +116,60 @@ body {
   }
 }
 
+.page-bg__trees-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+  animation: treesDrift 90s linear infinite;
+}
+
+.page-bg__trees-svg .tree-shape {
+  font-size: 14px;
+  opacity: 0.45;
+}
+
+.page-bg__trees-svg .tree-shape--sm { font-size: 12px; opacity: 0.4; }
+.page-bg__trees-svg .tree-shape--xs { font-size: 10px; opacity: 0.32; }
+
+.page-bg__float-trees {
+  position: absolute;
+  inset: 0;
+}
+
+.float-tree {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0.5;
+  filter: drop-shadow(0 1px 2px rgba(26, 80, 50, 0.2));
+  animation: treeSway 4.5s ease-in-out var(--delay) infinite alternate;
+  transform-origin: center bottom;
+}
+
+@keyframes treesDrift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-2%, -1.5%); }
+}
+
+@keyframes treeSway {
+  0% {
+    opacity: 0.35;
+    transform: rotate(-6deg) scale(0.92);
+  }
+  50% {
+    opacity: 0.65;
+    transform: rotate(6deg) scale(1.05);
+  }
+  100% {
+    opacity: 0.4;
+    transform: rotate(-4deg) scale(0.96);
+  }
+}
+
 .app {
   position: relative;
   z-index: 1;
@@ -989,16 +1043,6 @@ body.theme-navidad .page-bg__gradient {
     linear-gradient(165deg, #f8faf8 0%, #f2f7f4 40%, #faf6f6 70%, #f6f8f6 100%);
 }
 
-body.theme-navidad .page-bg__stars-svg .star-shape,
-body.theme-navidad .float-star {
-  color: #c41e3a;
-  fill: #c41e3a;
-  opacity: 0.4;
-}
-
-body.theme-navidad .page-bg__stars-svg .star-dot {
-  fill: #1a7f4b;
-}
 
 body.theme-navidad .favorites-section__accent {
   background: linear-gradient(90deg, #1a7f4b 0%, #c41e3a 50%, #1a7f4b 100%);

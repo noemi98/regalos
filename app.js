@@ -128,6 +128,16 @@ function applyTheme(theme) {
   document.body.classList.toggle('theme-navidad', activeTheme === 'navidad');
   document.body.classList.toggle('theme-cumpleanos', activeTheme === 'cumpleanos');
 
+  const starsSvg = document.querySelector('.page-bg__stars-svg');
+  const floatStars = document.querySelector('.page-bg__float-stars');
+  const treesSvg = document.querySelector('.page-bg__trees-svg');
+  const floatTrees = document.querySelector('.page-bg__float-trees');
+  const isNavidad = activeTheme === 'navidad';
+  starsSvg?.classList.toggle('hidden', isNavidad);
+  floatStars?.classList.toggle('hidden', isNavidad);
+  treesSvg?.classList.toggle('hidden', !isNavidad);
+  floatTrees?.classList.toggle('hidden', !isNavidad);
+
   if (pageHeaderIcon) pageHeaderIcon.textContent = ui.headerIcon;
   if (pageHeaderTitle) pageHeaderTitle.textContent = ui.headerTitle;
   if (pageHeaderTagline) pageHeaderTagline.textContent = ui.tagline;
